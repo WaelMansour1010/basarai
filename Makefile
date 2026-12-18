@@ -1,4 +1,9 @@
+# On Windows, use Git Bash so `make` also works from PowerShell/cmd (8.3 path avoids the space in "Program Files").
+ifeq ($(OS),Windows_NT)
+SHELL := C:/PROGRA~1/Git/bin/bash.exe
+else
 SHELL := /bin/bash
+endif
 
 .PHONY: build up down logs restart shell health clean dev dev-backend dev-frontend lint test
 
